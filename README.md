@@ -42,20 +42,29 @@ WEB-Martabak-Manis/
 ├── client/                           # Frontend React + Vite + Tailwind CSS (akan dibuat pada tahap frontend)
 └── server/                           # Backend Node.js + Express + PostgreSQL
     ├── .env.example                  # Template variabel environment (tanpa password asli)
-    ├── package.json                  # Daftar dependensi dan script backend (start, dev)
+    ├── package.json                  # Daftar dependensi dan script backend (start, dev, create-admin)
     ├── package-lock.json
     ├── server.js                     # Entry point untuk menjalankan server Express
     ├── sql/
     │   └── schema.sql                # Skrip DDL pembuatan 4 tabel utama di martabak_db
     └── src/
-        ├── app.js                    # Konfigurasi Express (CORS, JSON parser, routing)
+        ├── app.js                    # Konfigurasi Express (CORS, JSON parser, routing, error handler)
         ├── config/
         │   └── db.js                 # Konfigurasi Pool koneksi PostgreSQL & fungsi testConnection()
         ├── controllers/
-        │   └── healthController.js   # Handler endpoint GET /api/health
-        ├── middleware/               # Middleware backend (autentikasi admin, validasi, dll.)
-        └── routes/
-            └── healthRoutes.js       # Definisi route /api/health
+        │   ├── authController.js     # Login admin (bcrypt + JWT) & profil admin aktif
+        │   ├── healthController.js   # Handler endpoint GET /api/health
+        │   ├── orderController.js    # Pembuatan pesanan (transaksi SQL), lacak, & kelola status
+        │   └── productController.js  # CRUD menu produk martabak manis & validasi harga/kategori
+        ├── middleware/
+        │   └── authMiddleware.js     # Middleware requireAdmin (verifikasi JWT Bearer)
+        ├── routes/
+        │   ├── authRoutes.js         # Route /api/auth
+        │   ├── healthRoutes.js       # Route /api/health
+        │   ├── orderRoutes.js        # Route /api/orders
+        │   └── productRoutes.js      # Route /api/products
+        └── scripts/
+            └── createAdmin.js        # Skrip CLI lokal untuk membuat akun admin ter-hash
 ```
 
 ---
@@ -78,7 +87,9 @@ Skema lengkap tersedia di [`server/sql/schema.sql`](server/sql/schema.sql) dan t
 - [x] **Tahap 3:** Perancangan skema database PostgreSQL sesuai aturan bisnis
 - [x] **Tahap 4:** Pembuatan skrip SQL [`server/sql/schema.sql`](server/sql/schema.sql) dan penerapan tabel di `martabak_db`
 - [x] **Tahap 5–6:** Persiapan environment `.env` lokal dan verifikasi kesiapan koneksi backend ke PostgreSQL
-- [ ] **Tahap 7+:** Pengujian koneksi `/api/health`, API menu & pesanan, autentikasi admin, dan pengembangan frontend (`client/`)
+- [x] **Tahap 7–10:** Perancangan, implementasi, dan pengujian API Manajemen Produk (`/api/products`)
+- [x] **Tahap Backend Lengkap:** Implementasi & verifikasi Autentikasi Admin (`/api/auth`), proteksi endpoint admin, dan API Pemesanan + Pelacakan (`/api/orders`)
+- [ ] **Tahap Berikutnya:** Pengembangan Frontend (`client/` dengan React + Vite + Tailwind CSS) & integrasi penuh
 
 ---
 
@@ -98,12 +109,17 @@ Skema lengkap tersedia di [`server/sql/schema.sql`](server/sql/schema.sql) dan t
    ```
 
 3. **Buat File `.env` Lokal**
-   Salin `.env.example` menjadi `.env`, lalu isi `DB_PASSWORD` dengan password PostgreSQL lokal Anda:
+   Salin `.env.example` menjadi `.env`, lalu isi `DB_PASSWORD` dan `JWT_SECRET`:
    ```powershell
    Copy-Item .env.example .env
    ```
 
-4. **Jalankan Server Backend**
+4. **Buat Akun Admin (Opsional untuk Login Dashboard)**
+   ```powershell
+   npm run create-admin -- admin passwordku123 "Pemilik Martabak"
+   ```
+
+5. **Jalankan Server Backend**
    ```powershell
    npm run dev
    ```
