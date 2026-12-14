@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martabak Manis — Tracking Pesanan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#57351F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBC8',
+        'on-primary-container': '#2F1403',
+        'caramel-orange': '#D99048',
+        'on-caramel-orange': '#2D1600',
+        'secondary': '#8B5009',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDCC0',
+        'on-secondary-container': '#2D1600',
+        'surface': '#F6EBDD',
+        'on-surface': '#201B13',
+        'surface-container-low': '#FAEFE1',
+        'surface-container': '#FFFBFF',
+        'surface-container-high': '#ECE1D3',
+        'on-surface-variant': '#4C463C',
+        'outline': '#7E766B',
+        'outline-variant': '#CFC5B8',
+        'success': '#254D52',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alike"', 'sans-serif'],
+        'headline': ['"Alike"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alike&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header (Shell parity with Beranda, Menu Lengkap, Keranjang, Checkout) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand -->
+        <a href="../homepage/MartabakManisHomepage.html" class="flex items-center gap-gutter-sm text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bakery_dining</span>
+          </span>
+          <span class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Martabak Manis</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../homepage/MartabakManisHomepage.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Beranda</a>
+          <a href="../menu/MartabakManisMenu.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Menu</a>
+          <a href="../homepage/MartabakManisHomepage.html#tentang-kami" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Tentang Kami</a>
+        </nav>
+
+        <!-- Actions: Shopping Cart & Mobile Menu Toggle (No Login/Registration) -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <a href="../cart/MartabakManisKeranjang.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Buka keranjang belanja" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-primary border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-caramel-orange text-on-caramel-orange font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-primary border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Navigasi seluler" class="hidden md:hidden border-t border-outline-variant bg-surface-container-low px-page-margin py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../homepage/MartabakManisHomepage.html" class="font-label text-label-lg text-on-surface-variant py-2" data-design-text-token="label-lg">Beranda</a>
+          <a href="../menu/MartabakManisMenu.html" class="font-label text-label-lg text-on-surface-variant py-2" data-design-text-token="label-lg">Menu</a>
+          <a href="../homepage/MartabakManisHomepage.html#tentang-kami" class="font-label text-label-lg text-on-surface-variant py-2" data-design-text-token="label-lg">Tentang Kami</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="tracking-pesanan" class="flex-1">
+
+      <!-- Page Header & Order Number Lookup -->
+      <section class="py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-primary text-balance" data-design-text-token="display-lg">
+              Lacak Status Pesanan
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Masukkan nomor pesanan Anda untuk melihat perkembangan pesanan secara langsung tanpa perlu login atau membuat akun.
+            </p>
+          </div>
+
+          <!-- Order Lookup Bar -->
+          <form id="order-lookup-form" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm max-w-2xl">
+            <label for="order-number-input" class="sr-only">Nomor Pesanan</label>
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">receipt_long</span>
+              <input id="order-number-input" type="text" value="MM-2026-0142" placeholder="Contoh: MM-2026-0142" class="w-full bg-surface-container-low border border-outline-variant rounded-full pl-10 pr-4 py-2.5 font-mono text-mono-sm text-primary placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm bg-caramel-orange text-on-caramel-orange font-label text-label-lg px-gutter-lg py-2.5 rounded-full transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg">Cari Pesanan</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tracking Content -->
+      <section class="py-section-sm md:py-section-lg">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <!-- Prominent Order Number & Current Status Banner -->
+          <div class="bg-primary text-on-primary rounded-md p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Nomor Pesanan</span>
+              <span id="display-order-number" class="font-headline text-headline-lg text-on-primary tabular-nums" data-design-text-token="headline-lg">
+                MM-2026-0142
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-caramel-orange text-on-caramel-orange">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">skillet</span>
+                <span id="display-current-stage" class="font-label text-label-lg" data-design-text-token="label-lg">Sedang Dibuat</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two-column layout: Timeline (Left) + Order Details & Map (Right) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: 6-Stage Order Status Timeline -->
+            <div class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
+                <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Status Pesanan</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Tahapan pemrosesan pesanan martabak manis Anda dari konfirmasi hingga selesai diantar.
+                </p>
+              </div>
+
+              <ol class="flex flex-col gap-gutter-md" aria-label="Linimasa status pesanan">
+
+                <!-- Stage 1: Menunggu Konfirmasi (Completed) -->
+                <li class="flex items-start gap-gutter-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-success text-on-success shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-outline-variant mt-1" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs pt-1">
+                    <div class="flex items-center gap-gutter-sm">
+                      <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Menunggu Konfirmasi</h3>
+                      <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Selesai</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Pesanan diterima oleh sistem toko dan masuk ke antrean dasbor admin.
+                    </p>
+                  </div>
+                </li>
+
+                <!-- Stage 2: Pesanan Dikonfirmasi (Completed) -->
+                <li class="flex items-start gap-gutter-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-success text-on-success shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-outline-variant mt-1" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs pt-1">
+                    <div class="flex items-center gap-gutter-sm">
+                      <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Pesanan Dikonfirmasi</h3>
+                      <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Selesai</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Toko telah menyetujui pesanan dan meneruskannya ke dapur.
+                    </p>
+                  </div>
+                </li>
+
+                <!-- Stage 3: Sedang Dibuat (Active) -->
+                <li class="flex items-start gap-gutter-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-caramel-orange text-on-caramel-orange shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">skillet</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-outline-variant mt-1" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs pt-1 bg-primary-container border border-outline-variant rounded p-gutter-sm flex-1">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <h3 class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">Sedang Dibuat</h3>
+                      <span class="px-2.5 py-0.5 rounded-full bg-caramel-orange text-on-caramel-orange font-label text-label-sm" data-design-text-token="label-sm">Tahap Saat Ini</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">
+                      Martabak manis Anda sedang dipanggang hangat dengan topping pilihan.
+                    </p>
+                  </div>
+                </li>
+
+                <!-- Stage 4: Siap Dikirim (Upcoming) -->
+                <li class="flex items-start gap-gutter-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-outline-variant mt-1" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs pt-1">
+                    <h3 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Siap Dikirim</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Pesanan sudah dikemas rapi dan menunggu pengantaran.
+                    </p>
+                  </div>
+                </li>
+
+                <!-- Stage 5: Dalam Perjalanan (Upcoming) -->
+                <li class="flex items-start gap-gutter-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delivery_dining</span>
+                    </span>
+                    <span class="w-0.5 h-8 bg-outline-variant mt-1" aria-hidden="true"></span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs pt-1">
+                    <h3 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Dalam Perjalanan</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Pesanan sedang diantarkan menuju alamat tujuan di Kecamatan Sekaran.
+                    </p>
+                  </div>
+                </li>
+
+                <!-- Stage 6: Pesanan Selesai (Upcoming) -->
+                <li class="flex items-start gap-gutter-md">
+                  <div class="flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs pt-1">
+                    <h3 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Pesanan Selesai</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Martabak manis telah diterima oleh pemesan. Selamat menikmati!
+                    </p>
+                  </div>
+                </li>
+
+              </ol>
+            </div>
+
+            <!-- Right Column: Order Details + Delivery Address & Static Map Preview + Optional WhatsApp -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+              <!-- Order Details Card -->
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <h2 class="font-headline text-headline-md text-primary border-b border-outline-variant pb-gutter-sm" data-design-text-token="headline-md">
+                  Detail Pesanan
+                </h2>
+
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nama Pemesan</span>
+                  <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Budi Santoso</span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Martabak Cokelat Kacang</span>
+                      <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">1x · Kombinasi</span>
+                    </div>
+                    <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rp 25.000</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Martabak Keju Susu</span>
+                      <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">1x · Non-Kombinasi</span>
+                    </div>
+                    <span class="font-title text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rp 24.000</span>
+                  </div>
+                </div>
+
+                <div class="flex items-baseline justify-between pt-gutter-sm border-t border-outline-variant">
+                  <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Total Harga (Contoh)</span>
+                  <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 49.000</span>
+                </div>
+              </div>
+
+              <!-- Delivery Address & Static Location Map Preview -->
+              <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <h2 class="font-headline text-headline-md text-primary border-b border-outline-variant pb-gutter-sm" data-design-text-token="headline-md">
+                  Alamat &amp; Lokasi Pengantaran
+                </h2>
+
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-secondary shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-body text-body-md text-primary font-bold" data-design-text-token="body-md">
+                      Dusun Krajan, RT 002, Desa Sekaran, Kec. Sekaran, Kab. Lamongan
+                    </span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Menampilkan titik lokasi pengantaran yang disimpan saat checkout (bukan pelacakan GPS langsung).
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Static Offline Map Preview of Delivery Destination -->
+                <div class="relative w-full h-48 rounded border border-outline-variant bg-surface-container-low overflow-hidden" role="img" aria-label="Pratinjau peta lokasi pengantaran di Desa Sekaran, Kecamatan Sekaran">
+                  <svg viewBox="0 0 600 240" class="w-full h-full block" aria-hidden="true">
+                    <rect width="600" height="240" fill="#FAEFE1"></rect>
+                    <path d="M0 60 H600 M0 120 H600 M0 180 H600 M120 0 V240 M240 0 V240 M360 0 V240 M480 0 V240" stroke="#ECE1D3" stroke-width="2"></path>
+                    <path d="M0 130 Q 200 115 360 125 T 600 105" stroke="#CFC5B8" stroke-width="8" fill="none"></path>
+                    <path d="M295 0 L310 240" stroke="#CFC5B8" stroke-width="6" fill="none"></path>
+                    <text x="325" y="110" fill="#655D53" font-family="Lato, sans-serif" font-size="12" font-weight="700">Desa Sekaran</text>
+                    <text x="140" y="150" fill="#7E766B" font-family="Lato, sans-serif" font-size="10">Kecamatan Sekaran, Lamongan</text>
+                  </svg>
+
+                  <div style="left: 51%; top: 50%; transform: translate(-50%, -100%);" class="absolute flex flex-col items-center">
+                    <span class="bg-primary text-on-primary font-label text-label-sm px-2.5 py-1 rounded-full mb-1 whitespace-nowrap">
+                      Lokasi Tujuan
+                    </span>
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-caramel-orange text-on-caramel-orange border-2 border-surface-container">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Optional WhatsApp Contact Card -->
+              <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Butuh Bantuan?</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Jika ada pertanyaan atau perubahan detail alamat, Anda dapat menghubungi toko secara opsional melalui WhatsApp.
+                </p>
+                <div class="pt-gutter-xs">
+                  <!-- COMPONENT: button-secondary -->
+                  <a href="#kontak-whatsapp" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-surface-container text-primary border border-outline-variant font-label text-label-lg px-gutter-md py-2.5 rounded-full transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary hover:border-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Hubungi Toko via WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell parity with Beranda, Menu Lengkap, Keranjang, Checkout) -->
+    <footer class="bg-surface-container-high border-t border-outline-variant py-section-sm">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-variant">
+          <!-- Business Info -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bakery_dining</span>
+              </span>
+              <span class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Martabak Manis</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-sm">
+              Martabak manis hangat dengan adonan lembut bersarang dan topping pilihan untuk warga Kecamatan Sekaran, Kabupaten Lamongan, Jawa Timur.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Navigasi</h3>
+            <nav aria-label="Navigasi kaki halaman" class="flex flex-col gap-gutter-xs">
+              <a href="../homepage/MartabakManisHomepage.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Beranda</a>
+              <a href="../menu/MartabakManisMenu.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Menu</a>
+              <a href="../homepage/MartabakManisHomepage.html#tentang-kami" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Tentang Kami</a>
+            </nav>
+          </div>
+
+          <!-- WhatsApp Contact Placeholder -->
+          <div id="kontak-whatsapp" class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Kontak WhatsApp</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Butuh bantuan atau pertanyaan seputar pesanan? Hubungi kami melalui kontak resmi toko.
+            </p>
+            <div>
+              <a href="#kontak-whatsapp" class="inline-flex items-center gap-gutter-sm bg-caramel-orange text-on-caramel-orange font-label text-label-lg px-gutter-md py-2.5 rounded-full transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">[Nomor WhatsApp Placeholder]</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            © 2026 Martabak Manis. Layanan pesan antar khusus Kecamatan Sekaran, Kabupaten Lamongan.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileMenuBtn && mobileNav) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isHidden = mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const lookupForm = document.getElementById('order-lookup-form');
+      const orderInput = document.getElementById('order-number-input');
+      const displayOrderNumber = document.getElementById('display-order-number');
+      if (lookupForm && orderInput && displayOrderNumber) {
+        lookupForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const val = (orderInput.value || '').trim().toUpperCase();
+          if (val) {
+            displayOrderNumber.textContent = val;
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

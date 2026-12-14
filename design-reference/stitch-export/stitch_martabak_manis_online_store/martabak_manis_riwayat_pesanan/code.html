@@ -1,0 +1,655 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martabak Manis — Riwayat Pesanan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#57351F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBC8',
+        'on-primary-container': '#2F1403',
+        'caramel-orange': '#D99048',
+        'on-caramel-orange': '#2D1600',
+        'secondary': '#8B5009',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDCC0',
+        'on-secondary-container': '#2D1600',
+        'surface': '#F6EBDD',
+        'on-surface': '#201B13',
+        'surface-container-low': '#FAEFE1',
+        'surface-container': '#FFFBFF',
+        'surface-container-high': '#ECE1D3',
+        'on-surface-variant': '#4C463C',
+        'outline': '#7E766B',
+        'outline-variant': '#CFC5B8',
+        'success': '#254D52',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alike"', 'sans-serif'],
+        'headline': ['"Alike"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alike&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-30 bg-primary text-on-primary px-page-margin h-16 flex items-center justify-between border-b border-outline">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-caramel-orange text-on-caramel-orange">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bakery_dining</span>
+        </span>
+        <span class="font-headline text-headline-md text-on-primary" data-design-text-token="headline-md">Martabak Manis</span>
+      </div>
+      <button id="sidebar-toggle-btn" type="button" aria-label="Buka menu admin" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Sidebar Navigation (Consistent with Dashboard Admin) -->
+    <aside id="admin-sidebar" aria-label="Navigasi admin" class="hidden lg:flex lg:w-64 lg:shrink-0 lg:min-h-[1024px] bg-primary text-on-primary flex-col justify-between p-gutter-lg border-r border-outline" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="hidden lg:flex items-center gap-gutter-sm pb-gutter-md border-b border-outline">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-caramel-orange text-on-caramel-orange shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bakery_dining</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">Martabak Manis</span>
+            <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Dasbor Pengelola</span>
+          </div>
+        </div>
+
+        <!-- Primary Admin Links -->
+        <nav aria-label="Menu utama admin" class="flex flex-col gap-gutter-xs">
+          <a href="MartabakManisDashboardAdmin.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="MartabakManisManajemenPesanan.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Manajemen Pesanan</span>
+          </a>
+
+          <a href="MartabakManisManajemenProduk.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg">Manajemen Produk</span>
+          </a>
+
+          <a href="#riwayat-pesanan-main" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-caramel-orange text-on-caramel-orange font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Riwayat Pesanan</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="pt-gutter-md border-t border-outline mt-gutter-lg">
+        <a href="MartabakManisLoginAdmin.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-primary-container hover:bg-error hover:text-on-error font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="riwayat-pesanan-main" class="flex-1 min-w-0 p-page-margin md:p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Heading -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">
+            Riwayat Pesanan
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Tinjau arsip pesanan pelanggan yang telah selesai maupun dibatalkan beserta ringkasan penjualan (data contoh).
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-gutter-sm self-start sm:self-auto shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-surface-container border border-outline-variant">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Kec. Sekaran, Kab. Lamongan</span>
+        </div>
+      </header>
+
+      <!-- Period Summary Cards -->
+      <section aria-label="Ringkasan periode dipilih" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <article data-component-id="card-summary-completed" data-component-type="card" data-component-variant="summary" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Pesanan Selesai (Periode Dipilih)</span>
+            <span id="summary-completed-count" class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">6 Pesanan</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pesanan yang berhasil diselesaikan</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-on-primary-container shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+          </span>
+        </article>
+
+        <article data-component-id="card-summary-sales" data-component-type="card" data-component-variant="summary" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Penjualan (Periode Dipilih)</span>
+            <span id="summary-total-sales" class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">Rp 276.000</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tidak termasuk pesanan yang dibatalkan</span>
+          </div>
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-caramel-orange text-on-caramel-orange shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+          </span>
+        </article>
+      </section>
+
+      <!-- Search, Status Filter & Date Range Filter -->
+      <section aria-label="Filter dan pencarian riwayat pesanan" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <!-- Search Input -->
+          <div class="flex flex-col gap-gutter-xs w-full lg:w-80">
+            <label for="history-search-input" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Cari Pesanan</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="history-search-input" type="search" placeholder="Nomor pesanan atau nama..." class="w-full bg-surface-container border border-outline-variant rounded-full pl-10 pr-4 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Date Range Filter -->
+          <div class="flex flex-wrap items-end gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="date-start-input" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Dari Tanggal</label>
+              <input id="date-start-input" type="date" class="bg-surface-container border border-outline-variant rounded px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="date-end-input" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Sampai Tanggal</label>
+              <input id="date-end-input" type="date" class="bg-surface-container border border-outline-variant rounded px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+            <button id="reset-date-btn" type="button" class="inline-flex items-center gap-gutter-xs bg-surface-container-low text-primary border border-outline-variant font-label text-label-sm px-3.5 py-2 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-sm">Reset Tanggal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Status Filter Pills & Count -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter status akhir pesanan">
+            <button type="button" data-status-filter="Semua" class="history-filter-pill bg-primary text-on-primary font-label text-label-sm px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Semua Riwayat</span>
+            </button>
+            <button type="button" data-status-filter="Pesanan Selesai" class="history-filter-pill bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <span data-design-text-token="label-sm">Pesanan Selesai</span>
+            </button>
+            <button type="button" data-status-filter="Pesanan Dibatalkan" class="history-filter-pill bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <span data-design-text-token="label-sm">Pesanan Dibatalkan</span>
+            </button>
+          </div>
+
+          <span id="visible-history-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+            Menampilkan 8 riwayat pesanan
+          </span>
+        </div>
+      </section>
+
+      <!-- Order History Table -->
+      <section aria-label="Tabel riwayat pesanan" class="bg-surface-container border border-outline-variant rounded-md flex flex-col">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Nomor Pesanan</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Nama Pelanggan</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Tanggal Pesanan</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Produk Dipesan</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Total Harga</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Status Akhir</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary text-right whitespace-nowrap">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body" class="divide-y divide-outline-variant">
+
+              <!-- Row 1 -->
+              <tr data-history-row data-status="Pesanan Selesai" data-date="2026-12-03" data-price="47000" data-search="mm-2026-0142 siti aminah" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4 font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">MM-2026-0142</td>
+                <td class="px-3 py-4 font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Siti Aminah</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="body-sm">03 Des 2026, 17:40</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">1x Martabak Keju Cokelat, 1x Martabak Cokelat Klasik</td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 47.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pesanan Selesai</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <button type="button" data-view-history data-order-id="MM-2026-0142" data-customer="Siti Aminah" data-wa="08xx-xxxx-0142" data-date="03 Des 2026, 17:40" data-status="Pesanan Selesai" data-total="Rp 47.000" data-items="1x Martabak Keju Cokelat, 1x Martabak Cokelat Klasik" data-address="Dusun Krajan, RT 002, Desa Sekaran, Kec. Sekaran" class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3.5 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">Lihat Detail</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr data-history-row data-status="Pesanan Selesai" data-date="2026-12-03" data-price="35000" data-search="mm-2026-0139 hendra wijaya" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4 font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">MM-2026-0139</td>
+                <td class="px-3 py-4 font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Hendra Wijaya</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="body-sm">03 Des 2026, 16:15</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">1x Martabak Spesial Komplit</td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 35.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pesanan Selesai</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <button type="button" data-view-history data-order-id="MM-2026-0139" data-customer="Hendra Wijaya" data-wa="08xx-xxxx-0139" data-date="03 Des 2026, 16:15" data-status="Pesanan Selesai" data-total="Rp 35.000" data-items="1x Martabak Spesial Komplit" data-address="Dusun Barat, RT 001, Desa Latek, Kec. Sekaran" class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3.5 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">Lihat Detail</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr data-history-row data-status="Pesanan Selesai" data-date="2026-12-02" data-price="56000" data-search="mm-2026-0136 dewi lestari" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4 font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">MM-2026-0136</td>
+                <td class="px-3 py-4 font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Dewi Lestari</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="body-sm">02 Des 2026, 20:05</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">2x Martabak Pandan Keju</td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 56.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pesanan Selesai</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <button type="button" data-view-history data-order-id="MM-2026-0136" data-customer="Dewi Lestari" data-wa="08xx-xxxx-0136" data-date="02 Des 2026, 20:05" data-status="Pesanan Selesai" data-total="Rp 56.000" data-items="2x Martabak Pandan Keju" data-address="Dusun Tengah, RT 004, Desa Siman, Kec. Sekaran" class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3.5 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">Lihat Detail</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4: Cancelled -->
+              <tr data-history-row data-status="Pesanan Dibatalkan" data-date="2026-12-02" data-price="20000" data-search="mm-2026-0134 agus pratama" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4 font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">MM-2026-0134</td>
+                <td class="px-3 py-4 font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Agus Pratama</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="body-sm">02 Des 2026, 18:30</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">1x Martabak Kacang Sangrai</td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 20.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-cancelled" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-error text-on-error font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pesanan Dibatalkan</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <button type="button" data-view-history data-order-id="MM-2026-0134" data-customer="Agus Pratama" data-wa="08xx-xxxx-0134" data-date="02 Des 2026, 18:30" data-status="Pesanan Dibatalkan" data-total="Rp 20.000" data-items="1x Martabak Kacang Sangrai" data-address="Dusun Timur, RT 003, Desa Miru, Kec. Sekaran" class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3.5 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">Lihat Detail</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 5 -->
+              <tr data-history-row data-status="Pesanan Selesai" data-date="2026-12-01" data-price="52000" data-search="mm-2026-0130 fitriani" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4 font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">MM-2026-0130</td>
+                <td class="px-3 py-4 font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Fitriani</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="body-sm">01 Des 2026, 19:50</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">1x Martabak Red Velvet Keju, 1x Martabak Keju Susu</td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 52.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pesanan Selesai</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <button type="button" data-view-history data-order-id="MM-2026-0130" data-customer="Fitriani" data-wa="08xx-xxxx-0130" data-date="01 Des 2026, 19:50" data-status="Pesanan Selesai" data-total="Rp 52.000" data-items="1x Martabak Red Velvet Keju, 1x Martabak Keju Susu" data-address="Dusun Kidul, RT 005, Desa Bulutengger, Kec. Sekaran" class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3.5 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">Lihat Detail</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 6 -->
+              <tr data-history-row data-status="Pesanan Selesai" data-date="2026-11-30" data-price="51000" data-search="mm-2026-0127 eko saputra" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4 font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">MM-2026-0127</td>
+                <td class="px-3 py-4 font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Eko Saputra</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="body-sm">30 Nov 2026, 20:10</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">1x Martabak Jagung Keju, 1x Martabak Cokelat Kacang</td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 51.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pesanan Selesai</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <button type="button" data-view-history data-order-id="MM-2026-0127" data-customer="Eko Saputra" data-wa="08xx-xxxx-0127" data-date="30 Nov 2026, 20:10" data-status="Pesanan Selesai" data-total="Rp 51.000" data-items="1x Martabak Jagung Keju, 1x Martabak Cokelat Kacang" data-address="Dusun Krajan, RT 001, Desa Sekaran, Kec. Sekaran" class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3.5 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">Lihat Detail</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 7: Cancelled -->
+              <tr data-history-row data-status="Pesanan Dibatalkan" data-date="2026-11-30" data-price="27000" data-search="mm-2026-0124 yuni kartika" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4 font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">MM-2026-0124</td>
+                <td class="px-3 py-4 font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Yuni Kartika</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="body-sm">30 Nov 2026, 17:25</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">1x Martabak Keju Cokelat</td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 27.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-cancelled" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-error text-on-error font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pesanan Dibatalkan</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <button type="button" data-view-history data-order-id="MM-2026-0124" data-customer="Yuni Kartika" data-wa="08xx-xxxx-0124" data-date="30 Nov 2026, 17:25" data-status="Pesanan Dibatalkan" data-total="Rp 27.000" data-items="1x Martabak Keju Cokelat" data-address="Dusun Lor, RT 002, Desa Kembangan, Kec. Sekaran" class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3.5 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">Lihat Detail</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 8 -->
+              <tr data-history-row data-status="Pesanan Selesai" data-date="2026-11-29" data-price="35000" data-search="mm-2026-0120 rudi hartono" class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4 font-mono text-mono-sm text-primary whitespace-nowrap" data-design-text-token="mono-sm">MM-2026-0120</td>
+                <td class="px-3 py-4 font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Rudi Hartono</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="body-sm">29 Nov 2026, 19:05</td>
+                <td class="px-3 py-4 font-body text-body-sm text-on-surface" data-design-text-token="body-sm">1x Martabak Spesial Komplit</td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 35.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-completed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Pesanan Selesai</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <button type="button" data-view-history data-order-id="MM-2026-0120" data-customer="Rudi Hartono" data-wa="08xx-xxxx-0120" data-date="29 Nov 2026, 19:05" data-status="Pesanan Selesai" data-total="Rp 35.000" data-items="1x Martabak Spesial Komplit" data-address="Dusun Timur, RT 003, Desa Miru, Kec. Sekaran" class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3.5 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-sm">Lihat Detail</span>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-history-state" class="hidden p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">history_toggle_off</span>
+          <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Riwayat tidak ditemukan</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Coba ubah rentang tanggal, kata kunci pencarian, atau pilih Semua Riwayat.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Order History Detail Modal -->
+  <div id="history-detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="modal-history-title">
+    <div id="modal-backdrop" class="fixed inset-0 bg-on-surface opacity-40"></div>
+    <div class="relative z-10 w-full max-w-lg bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Detail Riwayat Pesanan</span>
+          <h2 id="modal-history-title" class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">MM-2026-0142</h2>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Tutup detail riwayat" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-primary hover:bg-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pelanggan</span>
+          <span id="modal-customer" class="font-title text-title-md text-primary" data-design-text-token="title-md">-</span>
+        </div>
+        <div class="flex justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">WhatsApp</span>
+          <span id="modal-wa" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">-</span>
+        </div>
+        <div class="flex justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tanggal Pesanan</span>
+          <span id="modal-date" class="font-body text-body-sm text-primary tabular-nums" data-design-text-token="body-sm">-</span>
+        </div>
+        <div class="flex justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Status Akhir</span>
+          <span id="modal-status" class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">-</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Produk Dipesan</span>
+          <span id="modal-items" class="font-body text-body-sm text-primary" data-design-text-token="body-sm">-</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Alamat Pengantaran</span>
+          <span id="modal-address" class="font-body text-body-sm text-primary" data-design-text-token="body-sm">-</span>
+        </div>
+        <div class="flex justify-between items-baseline pt-gutter-sm border-t border-outline-variant">
+          <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Total Harga</span>
+          <span id="modal-total" class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">-</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const sidebar = document.getElementById('admin-sidebar');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+          toggleBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      let activeStatus = 'Semua';
+      let searchQuery = '';
+      let dateStart = '';
+      let dateEnd = '';
+
+      const filterPills = document.querySelectorAll('.history-filter-pill');
+      const searchInput = document.getElementById('history-search-input');
+      const dateStartInput = document.getElementById('date-start-input');
+      const dateEndInput = document.getElementById('date-end-input');
+      const resetDateBtn = document.getElementById('reset-date-btn');
+      const rows = document.querySelectorAll('[data-history-row]');
+      const visibleCountLabel = document.getElementById('visible-history-count');
+      const emptyState = document.getElementById('empty-history-state');
+      const summaryCompleted = document.getElementById('summary-completed-count');
+      const summarySales = document.getElementById('summary-total-sales');
+
+      function formatRupiah(num) {
+        return 'Rp ' + Number(num).toLocaleString('id-ID');
+      }
+
+      function applyFilters() {
+        filterPills.forEach(function (pill) {
+          const isActive = pill.getAttribute('data-status-filter') === activeStatus;
+          pill.classList.toggle('bg-primary', isActive);
+          pill.classList.toggle('text-on-primary', isActive);
+          pill.classList.toggle('bg-surface-container', !isActive);
+          pill.classList.toggle('text-on-surface-variant', !isActive);
+          pill.classList.toggle('border', !isActive);
+          pill.classList.toggle('border-outline-variant', !isActive);
+        });
+
+        let visibleCount = 0;
+        let completedCount = 0;
+        let totalSales = 0;
+
+        rows.forEach(function (row) {
+          const rowStatus = row.getAttribute('data-status');
+          const rowDate = row.getAttribute('data-date') || '';
+          const rowPrice = Number(row.getAttribute('data-price')) || 0;
+          const rowSearch = (row.getAttribute('data-search') || '').toLowerCase();
+
+          const matchStatus = activeStatus === 'Semua' || rowStatus === activeStatus;
+          const matchSearch = !searchQuery || rowSearch.indexOf(searchQuery) !== -1;
+          const matchStart = !dateStart || rowDate >= dateStart;
+          const matchEnd = !dateEnd || rowDate <= dateEnd;
+
+          const show = matchStatus && matchSearch && matchStart && matchEnd;
+          row.classList.toggle('hidden', !show);
+
+          if (show) {
+            visibleCount += 1;
+            if (rowStatus === 'Pesanan Selesai') {
+              completedCount += 1;
+              totalSales += rowPrice;
+            }
+          }
+        });
+
+        if (visibleCountLabel) visibleCountLabel.textContent = 'Menampilkan ' + visibleCount + ' riwayat pesanan';
+        if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+        if (summaryCompleted) summaryCompleted.textContent = completedCount + ' Pesanan';
+        if (summarySales) summarySales.textContent = formatRupiah(totalSales);
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeStatus = pill.getAttribute('data-status-filter');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          searchQuery = (e.target.value || '').trim().toLowerCase();
+          applyFilters();
+        });
+      }
+
+      if (dateStartInput) {
+        dateStartInput.addEventListener('change', function (e) {
+          dateStart = e.target.value || '';
+          applyFilters();
+        });
+      }
+
+      if (dateEndInput) {
+        dateEndInput.addEventListener('change', function (e) {
+          dateEnd = e.target.value || '';
+          applyFilters();
+        });
+      }
+
+      if (resetDateBtn) {
+        resetDateBtn.addEventListener('click', function () {
+          dateStart = '';
+          dateEnd = '';
+          if (dateStartInput) dateStartInput.value = '';
+          if (dateEndInput) dateEndInput.value = '';
+          applyFilters();
+        });
+      }
+
+      // Detail Modal
+      const modal = document.getElementById('history-detail-modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalTitle = document.getElementById('modal-history-title');
+      const modalCustomer = document.getElementById('modal-customer');
+      const modalWa = document.getElementById('modal-wa');
+      const modalDate = document.getElementById('modal-date');
+      const modalStatus = document.getElementById('modal-status');
+      const modalItems = document.getElementById('modal-items');
+      const modalAddress = document.getElementById('modal-address');
+      const modalTotal = document.getElementById('modal-total');
+
+      document.querySelectorAll('[data-view-history]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (modalTitle) modalTitle.textContent = btn.getAttribute('data-order-id');
+          if (modalCustomer) modalCustomer.textContent = btn.getAttribute('data-customer');
+          if (modalWa) modalWa.textContent = btn.getAttribute('data-wa');
+          if (modalDate) modalDate.textContent = btn.getAttribute('data-date');
+          if (modalStatus) modalStatus.textContent = btn.getAttribute('data-status');
+          if (modalItems) modalItems.textContent = btn.getAttribute('data-items');
+          if (modalAddress) modalAddress.textContent = btn.getAttribute('data-address');
+          if (modalTotal) modalTotal.textContent = btn.getAttribute('data-total');
+          if (modal) modal.classList.remove('hidden');
+        });
+      });
+
+      function closeModal() {
+        if (modal) modal.classList.add('hidden');
+      }
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>

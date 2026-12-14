@@ -1,0 +1,845 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martabak Manis — Manajemen Produk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#57351F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBC8',
+        'on-primary-container': '#2F1403',
+        'caramel-orange': '#D99048',
+        'on-caramel-orange': '#2D1600',
+        'secondary': '#8B5009',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDCC0',
+        'on-secondary-container': '#2D1600',
+        'surface': '#F6EBDD',
+        'on-surface': '#201B13',
+        'surface-container-low': '#FAEFE1',
+        'surface-container': '#FFFBFF',
+        'surface-container-high': '#ECE1D3',
+        'on-surface-variant': '#4C463C',
+        'outline': '#7E766B',
+        'outline-variant': '#CFC5B8',
+        'success': '#254D52',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alike"', 'sans-serif'],
+        'headline': ['"Alike"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alike&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-30 bg-primary text-on-primary px-page-margin h-16 flex items-center justify-between border-b border-outline">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-caramel-orange text-on-caramel-orange">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">bakery_dining</span>
+        </span>
+        <span class="font-headline text-headline-md text-on-primary" data-design-text-token="headline-md">Martabak Manis</span>
+      </div>
+      <button id="sidebar-toggle-btn" type="button" aria-label="Buka menu admin" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Sidebar Navigation (Consistent with Dashboard Admin) -->
+    <aside id="admin-sidebar" aria-label="Navigasi admin" class="hidden lg:flex lg:w-64 lg:shrink-0 lg:min-h-[1024px] bg-primary text-on-primary flex-col justify-between p-gutter-lg border-r border-outline" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="hidden lg:flex items-center gap-gutter-sm pb-gutter-md border-b border-outline">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-caramel-orange text-on-caramel-orange shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bakery_dining</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">Martabak Manis</span>
+            <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Dasbor Pengelola</span>
+          </div>
+        </div>
+
+        <!-- Primary Admin Links -->
+        <nav aria-label="Menu utama admin" class="flex flex-col gap-gutter-xs">
+          <a href="MartabakManisDashboardAdmin.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="MartabakManisManajemenPesanan.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Manajemen Pesanan</span>
+          </a>
+
+          <a href="#manajemen-produk-main" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-caramel-orange text-on-caramel-orange font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg">Manajemen Produk</span>
+          </a>
+
+          <a href="#riwayat-pesanan" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Riwayat Pesanan</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="pt-gutter-md border-t border-outline mt-gutter-lg">
+        <a href="MartabakManisLoginAdmin.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-primary-container hover:bg-error hover:text-on-error font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="manajemen-produk-main" class="flex-1 min-w-0 p-page-margin md:p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Heading & Primary Action -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">
+            Manajemen Produk
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Kelola daftar menu martabak, kategori, ketersediaan, serta harga contoh (dapat disesuaikan).
+          </p>
+        </div>
+
+        <button id="add-product-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs self-start sm:self-auto bg-caramel-orange text-on-caramel-orange font-label text-label-lg px-5 py-3 rounded-full hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Tambah Produk</span>
+        </button>
+      </header>
+
+      <!-- Category Filters & Count -->
+      <section aria-label="Filter kategori produk" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Kategori menu">
+          <button type="button" data-category-filter="Semua" class="category-filter-pill bg-primary text-on-primary font-label text-label-sm px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Semua Produk</span>
+          </button>
+          <button type="button" data-category-filter="Non-Kombinasi" class="category-filter-pill bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:border-primary">
+            <span data-design-text-token="label-sm">Non-Kombinasi</span>
+          </button>
+          <button type="button" data-category-filter="Kombinasi" class="category-filter-pill bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:border-primary">
+            <span data-design-text-token="label-sm">Kombinasi</span>
+          </button>
+        </div>
+
+        <span id="product-count-label" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+          Menampilkan 9 produk
+        </span>
+      </section>
+
+      <!-- Product Table -->
+      <section aria-label="Daftar menu martabak" class="bg-surface-container border border-outline-variant rounded-md flex flex-col">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Produk</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Kategori</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Harga (Contoh)</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary whitespace-nowrap">Ketersediaan</th>
+                <th scope="col" class="px-3 py-3.5 font-label text-label-sm text-primary text-right whitespace-nowrap">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body" class="divide-y divide-outline-variant">
+
+              <!-- 1. Martabak Cokelat Klasik -->
+              <tr data-product-row data-id="prod-1" data-name="Martabak Cokelat Klasik" data-category="Non-Kombinasi" data-price="20000" data-status="Tersedia" data-image="../../images/prod_cokelat.jpg" data-description="Adonan lembut klasik dengan taburan meses cokelat melimpah dan susu kental manis." class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlM8EMjM_iM7ulXc1pI5D-tL6o_O8MAu-V9pdU2Yk790IAzlO77trrPF6ZZUXJuq2duOUUXzH_8VzyJt_NWv2VGq-3EFR93WcJHrDj0Pcz-5qIvseiD4XnYZ1hKqdZx406U36TLk7rMi6fqRbpby2-D554Jk10Y2VfNFHls5A_QzNBLBMFxZdkuwkLIoU82r3ZQuwusMOsoOBruJBLRhb7OoF48TUq8KRsH3mGXqJ-WEw5Pl6OHQ" alt="Martabak Cokelat Klasik" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Martabak Cokelat Klasik</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Adonan lembut klasik dengan taburan meses cokelat melimpah.</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-classic" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Non-Kombinasi</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 20.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Tersedia</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                      <span data-design-text-token="label-sm">Edit</span>
+                    </button>
+                    <button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 2. Martabak Keju Susu -->
+              <tr data-product-row data-id="prod-2" data-name="Martabak Keju Susu" data-category="Non-Kombinasi" data-price="22000" data-status="Tersedia" data-image="../../images/prod_keju.jpg" data-description="Parutan keju cheddar gurih berpadu susu kental manis di atas adonan hangat." class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD10xuDwjkaLX3RehNMERG_XP2Wm3vOYtxKtUuQU27yOVnTUs1UGBMXOezPCVnoafsFOQe0q9HnmCFGEo7r75DUALoiZqdH-YGHHeaomGT-AVDmrp31xgpAnh4cUyL2-LFm2JG08yrr8nfEs3lxQhE2PEnVTalJOLGvQwwIwKhTZrIt8wy-WWkotOLPP88wE4FSPLwKBZ6BFK-WHjvf-aLwQL5qponsXWyVsEupm0RCh70p" alt="Martabak Keju Susu" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Martabak Keju Susu</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Parutan keju cheddar gurih berpadu susu kental manis.</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-classic" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Non-Kombinasi</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 22.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Tersedia</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                      <span data-design-text-token="label-sm">Edit</span>
+                    </button>
+                    <button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 3. Martabak Kacang Sangrai -->
+              <tr data-product-row data-id="prod-3" data-name="Martabak Kacang Sangrai" data-category="Non-Kombinasi" data-price="20000" data-status="Tidak Tersedia" data-image="../../images/prod_kacang.jpg" data-description="Kacang tanah sangrai renyah dengan aroma wijen dan mentega." class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYNCvOnrvo6szhCv2wj_CkhxdpTMrYGm3SqBLKUyPZ3RLyTfdoH-MG3a9hjDELOM8HQ_Xd6v7S0gJOezOZVEmY56T0u-IcIcXzi3QBS_YzamJIo0aDqzf9yfY2lqAhFkxT1DdAaVw5REb9yTS74M1B24Y4lpbof28s2ufZ1Z4v4DjXeGZUZsYUTy5ykHdHEvS4sGwDKF2zgkglBUyk1evAyc7QJltuePMtitIY2C7hkolxVrE" alt="Martabak Kacang Sangrai" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Martabak Kacang Sangrai</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kacang tanah sangrai renyah dengan aroma mentega.</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-classic" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Non-Kombinasi</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 20.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-unavailable" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-error text-on-error font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Tidak Tersedia</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                      <span data-design-text-token="label-sm">Edit</span>
+                    </button>
+                    <button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 4. Martabak Cokelat Kacang -->
+              <tr data-product-row data-id="prod-4" data-name="Martabak Cokelat Kacang" data-category="Kombinasi" data-price="25000" data-status="Tersedia" data-image="../../images/prod_cokelat_kacang.jpg" data-description="Perpaduan klasik meses cokelat manis dan kacang sangrai renyah." class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD85oLB9OysAA5rgyUVPoggLfnSihjHFiJk9bCWuXD_rX49JmaNBoxcuGXav39zkIP1btippx1ghUJNdCW72r-wg7odtYF_zsBanY-ND_F3nbSh5HFOiyCPiodlrjt3L4NPMzPlZhpob9Wn-hPHuGwix6X55pSGjTgK5W4yV1usJK4Oa75eO53lAxjPtlMXmvBo_tP0k7Hm7hRMkfH-yGvkLSRECntIsXyJtsZJ6ruAxsDB35O-1pZNjjt6teJL" alt="Martabak Cokelat Kacang" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Martabak Cokelat Kacang</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Perpaduan klasik meses cokelat dan kacang sangrai renyah.</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Kombinasi</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 25.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Tersedia</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                      <span data-design-text-token="label-sm">Edit</span>
+                    </button>
+                    <button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 5. Martabak Keju Cokelat -->
+              <tr data-product-row data-id="prod-5" data-name="Martabak Keju Cokelat" data-category="Kombinasi" data-price="27000" data-status="Tersedia" data-image="../../images/prod_keju_cokelat.jpg" data-description="Kombinasi gurih keju parut dan manisnya meses cokelat susu." class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAI82yT2ZZlUTj514gfzBPe3PztDDSbpRTfLC_B9RTNxnq5y2d50xdn2FufvlNAxbMX-Ycg47MXdQ9J898GAA6hJ75c2i0QnNHrbRhoaBe7rs6ppMKQQV2AFIbWrzOXtLJV9O7t7-TWCIe2cUf74Shc8KIPK9Yh13kvWihRV60hSKlik8ERlClQRss4d4HU6VtDASzYEzTYaDKBW1SauAfyL1PlJRLVMf-eCBFKE_Z0KsFdqGnb_Etb3Y3Ypw" alt="Martabak Keju Cokelat" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Martabak Keju Cokelat</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kombinasi gurih keju parut dan manisnya meses cokelat.</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Kombinasi</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 27.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Tersedia</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                      <span data-design-text-token="label-sm">Edit</span>
+                    </button>
+                    <button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 6. Martabak Pandan Keju -->
+              <tr data-product-row data-id="prod-6" data-name="Martabak Pandan Keju" data-category="Kombinasi" data-price="28000" data-status="Tersedia" data-image="../../images/prod_pandan_keju.jpg" data-description="Adonan pandan harum berpadu parutan keju gurih dan susu kental manis." class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKZA9YR7Icw0GRmlQ6czJ4vRbbYhx3XR1sX7JWiakA7tchzvgI_8O5wZ73wKhREKJqxGzCM84ssmp5HB88rTbUQVRhmXfpEesTc5ZMIv-O0KSXXg-hEb9adXnnV6Zio1a4lng9eiWy-Kj6700G6azEqsmwWGTE8FhjU3VbMEtXl4wQt6XCgK8QQfBCqMtU_Nyo1brnQKY-AKAuHia7Hv5tFMuJwAbge8D-F2KzCBKubDB_DOgCCHH7o5Zm" alt="Martabak Pandan Keju" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Martabak Pandan Keju</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Adonan pandan harum berpadu parutan keju gurih.</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Kombinasi</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 28.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Tersedia</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                      <span data-design-text-token="label-sm">Edit</span>
+                    </button>
+                    <button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 7. Martabak Jagung Keju -->
+              <tr data-product-row data-id="prod-7" data-name="Martabak Jagung Keju" data-category="Kombinasi" data-price="26000" data-status="Tersedia" data-image="../../images/prod_jagung_keju.jpg" data-description="Jagung manis pipil hangat dengan keju parut dan susu kental manis." class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPd2tNatj6hM92yopBHQAL-IFdfoyG9ZGTR3VnW4JxDo19kjj2feSFFvPLvWnXQtw_KUKy2YZ5c_43sG7NIPSA9EzOJT5DiCt7mD6iospBJOhH78Vcj34b7EZ8K3QMuGBjxmVAZLo77Gvbf6ESGqrFJiJul7ep6wRMf9sIvcNvEJ_YLkKQjXB7UFepsxExw02rAriWO7_c2uxb3u0Y3j_OctY6xkf1XEkbvLf9fB9_IXFfxB0oHsAwXvvA" alt="Martabak Jagung Keju" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Martabak Jagung Keju</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Jagung manis pipil hangat berpadu keju parut.</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Kombinasi</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 26.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Tersedia</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                      <span data-design-text-token="label-sm">Edit</span>
+                    </button>
+                    <button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 8. Martabak Red Velvet Keju -->
+              <tr data-product-row data-id="prod-8" data-name="Martabak Red Velvet Keju" data-category="Kombinasi" data-price="30000" data-status="Tersedia" data-image="../../images/prod_red_velvet.jpg" data-description="Adonan red velvet lembut dengan krim keju dan taburan keju parut." class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC92CScKp2mbVGbdmBb9E_ubnL9m3so2y67XnGP_NQwiigD_dfQ-uv2DPffyjm5FmxcehFJ70WdDrsr5wbqN7vT_SyqhPqnu-cuz-HtevE9d6sih_p5ZZ1PhjH3mvyzMbCqbR-L5rKr7lFNaTU5RV4EDExkJTw8evfJ3ipinR8s0MX9W84oyj3xkedf9xYm2pwH0AYJV2NeP8NeB_rSU3ZH3LwERaah134YaRpYh-nlX3h0izDT6WiJaqg" alt="Martabak Red Velvet Keju" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Martabak Red Velvet Keju</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Adonan red velvet lembut dengan taburan keju parut.</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Kombinasi</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 30.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Tersedia</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                      <span data-design-text-token="label-sm">Edit</span>
+                    </button>
+                    <button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 9. Martabak Spesial Komplit -->
+              <tr data-product-row data-id="prod-9" data-name="Martabak Spesial Komplit" data-category="Kombinasi" data-price="35000" data-status="Tersedia" data-image="../../images/prod_komplit.jpg" data-description="Isian lengkap cokelat, keju, kacang sangrai, dan wijen dengan mentega spesial." class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <td class="px-3 py-4">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHZdz5owjLanf23-_v4u84bIX9km8ITPCjIRfY5NzjblbPG4qxcvl3EQXS5nZU7q13Bhs0ZrQ6oVUSkuoVNbXYJ04lCPyRWINZjTlP776I-81AVdlycjtwckY3O-UFaEdhEZOoeMu0Re7X1TGqKSuRHFFaQwlx5ZcHa1okvDk17Iiuuko9UiTMr_PwtUYNVJEloAYOGX6XJ9z9VuZLvpYoMvTARuW269w305GcFMTlroI7PhAVkg" alt="Martabak Spesial Komplit" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Martabak Spesial Komplit</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Isian lengkap cokelat, keju, kacang sangrai, dan wijen.</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Kombinasi</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">Rp 35.000</td>
+                <td class="px-3 py-4 whitespace-nowrap">
+                  <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Tersedia</span>
+                  </span>
+                </td>
+                <td class="px-3 py-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                      <span data-design-text-token="label-sm">Edit</span>
+                    </button>
+                    <button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="product-form-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div id="modal-backdrop" class="fixed inset-0 bg-on-surface opacity-40"></div>
+    <div class="relative z-10 w-full max-w-lg bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <h2 id="modal-product-title" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">
+          Tambah Produk Baru
+        </h2>
+        <button id="modal-close-btn" type="button" aria-label="Tutup form produk" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-primary hover:bg-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="product-form" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="form-product-id" value>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="form-product-name" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Nama Produk</label>
+          <input id="form-product-name" type="text" required placeholder="Contoh: Martabak Cokelat Keju" class="w-full bg-surface-container border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="form-product-category" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Kategori</label>
+            <select id="form-product-category" class="w-full bg-surface-container border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="Non-Kombinasi">Non-Kombinasi</option>
+              <option value="Kombinasi">Kombinasi</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="form-product-price" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Harga (Rupiah)</label>
+            <div class="relative">
+              <span class="font-title text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" data-design-text-token="title-md">Rp</span>
+              <input id="form-product-price" type="number" min="1000" step="500" required placeholder="25000" class="w-full bg-surface-container border border-outline-variant rounded pl-11 pr-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="form-product-description" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Deskripsi</label>
+          <textarea id="form-product-description" rows="2" placeholder="Deskripsi singkat isian dan rasa martabak..." class="w-full bg-surface-container border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="form-product-image" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Gambar Produk</label>
+          <div class="flex items-center gap-gutter-sm">
+            <img id="form-image-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrAlM8EMjM_iM7ulXc1pI5D-tL6o_O8MAu-V9pdU2Yk790IAzlO77trrPF6ZZUXJuq2duOUUXzH_8VzyJt_NWv2VGq-3EFR93WcJHrDj0Pcz-5qIvseiD4XnYZ1hKqdZx406U36TLk7rMi6fqRbpby2-D554Jk10Y2VfNFHls5A_QzNBLBMFxZdkuwkLIoU82r3ZQuwusMOsoOBruJBLRhb7OoF48TUq8KRsH3mGXqJ-WEw5Pl6OHQ" alt="Pratinjau gambar produk" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+            <select id="form-product-image" class="flex-1 bg-surface-container border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="../../images/prod_cokelat.jpg">Martabak Cokelat Klasik</option>
+              <option value="../../images/prod_keju.jpg">Martabak Keju Susu</option>
+              <option value="../../images/prod_kacang.jpg">Martabak Kacang Sangrai</option>
+              <option value="../../images/prod_cokelat_kacang.jpg">Martabak Cokelat Kacang</option>
+              <option value="../../images/prod_keju_cokelat.jpg">Martabak Keju Cokelat</option>
+              <option value="../../images/prod_pandan_keju.jpg">Martabak Pandan Keju</option>
+              <option value="../../images/prod_jagung_keju.jpg">Martabak Jagung Keju</option>
+              <option value="../../images/prod_red_velvet.jpg">Martabak Red Velvet Keju</option>
+              <option value="../../images/prod_komplit.jpg">Martabak Spesial Komplit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="form-product-status" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Status Ketersediaan</label>
+          <select id="form-product-status" class="w-full bg-surface-container border border-outline-variant rounded px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="Tersedia">Tersedia</option>
+            <option value="Tidak Tersedia">Tidak Tersedia</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button id="modal-cancel-btn" type="button" class="inline-flex items-center justify-center bg-surface-container text-primary border border-outline-variant font-label text-label-lg px-5 py-2.5 rounded-full hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Batal</span>
+          </button>
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs bg-caramel-orange text-on-caramel-orange font-label text-label-lg px-6 py-2.5 rounded-full hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg">Simpan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="da1a10d392a9f225===../../images/prod_cokelat.jpg|||da1a10d392a9f225===../../images/prod_cokelat.jpg">
+    (function () {
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const sidebar = document.getElementById('admin-sidebar');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = sidebar.classList.contains('hidden');
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+          toggleBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // Category filtering
+      let activeCategory = 'Semua';
+      const filterPills = document.querySelectorAll('.category-filter-pill');
+      const tableBody = document.getElementById('products-table-body');
+      const countLabel = document.getElementById('product-count-label');
+
+      function applyCategoryFilter() {
+        filterPills.forEach(function (pill) {
+          const isActive = pill.getAttribute('data-category-filter') === activeCategory;
+          pill.classList.toggle('bg-primary', isActive);
+          pill.classList.toggle('text-on-primary', isActive);
+          pill.classList.toggle('bg-surface-container', !isActive);
+          pill.classList.toggle('text-on-surface-variant', !isActive);
+          pill.classList.toggle('border', !isActive);
+          pill.classList.toggle('border-outline-variant', !isActive);
+        });
+
+        let visibleCount = 0;
+        const rows = tableBody.querySelectorAll('[data-product-row]');
+        rows.forEach(function (row) {
+          const cat = row.getAttribute('data-category');
+          const show = activeCategory === 'Semua' || cat === activeCategory;
+          row.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        if (countLabel) {
+          countLabel.textContent = 'Menampilkan ' + visibleCount + ' produk';
+        }
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCategory = pill.getAttribute('data-category-filter');
+          applyCategoryFilter();
+        });
+      });
+
+      // Modal Add / Edit Product
+      const modal = document.getElementById('product-form-modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalCancelBtn = document.getElementById('modal-cancel-btn');
+      const addProductBtn = document.getElementById('add-product-btn');
+      const modalTitle = document.getElementById('modal-product-title');
+      const form = document.getElementById('product-form');
+
+      const inputId = document.getElementById('form-product-id');
+      const inputName = document.getElementById('form-product-name');
+      const inputCategory = document.getElementById('form-product-category');
+      const inputPrice = document.getElementById('form-product-price');
+      const inputDesc = document.getElementById('form-product-description');
+      const inputImage = document.getElementById('form-product-image');
+      const imagePreview = document.getElementById('form-image-preview');
+      const inputStatus = document.getElementById('form-product-status');
+
+      function formatRupiah(num) {
+        return 'Rp ' + Number(num).toLocaleString('id-ID');
+      }
+
+      function openModal(mode, row) {
+        if (mode === 'edit' && row) {
+          modalTitle.textContent = 'Edit Produk';
+          inputId.value = row.getAttribute('data-id');
+          inputName.value = row.getAttribute('data-name');
+          inputCategory.value = row.getAttribute('data-category');
+          inputPrice.value = row.getAttribute('data-price');
+          inputDesc.value = row.getAttribute('data-description');
+          inputImage.value = row.getAttribute('data-image');
+          imagePreview.src = row.getAttribute('data-image');
+          inputStatus.value = row.getAttribute('data-status');
+        } else {
+          modalTitle.textContent = 'Tambah Produk Baru';
+          inputId.value = '';
+          inputName.value = '';
+          inputCategory.value = 'Non-Kombinasi';
+          inputPrice.value = '';
+          inputDesc.value = '';
+          inputImage.value = 'https://lh3.googleusercontent.com/aida/ALJJyrAlM8EMjM_iM7ulXc1pI5D-tL6o_O8MAu-V9pdU2Yk790IAzlO77trrPF6ZZUXJuq2duOUUXzH_8VzyJt_NWv2VGq-3EFR93WcJHrDj0Pcz-5qIvseiD4XnYZ1hKqdZx406U36TLk7rMi6fqRbpby2-D554Jk10Y2VfNFHls5A_QzNBLBMFxZdkuwkLIoU82r3ZQuwusMOsoOBruJBLRhb7OoF48TUq8KRsH3mGXqJ-WEw5Pl6OHQ';
+          imagePreview.src = 'https://lh3.googleusercontent.com/aida/ALJJyrAlM8EMjM_iM7ulXc1pI5D-tL6o_O8MAu-V9pdU2Yk790IAzlO77trrPF6ZZUXJuq2duOUUXzH_8VzyJt_NWv2VGq-3EFR93WcJHrDj0Pcz-5qIvseiD4XnYZ1hKqdZx406U36TLk7rMi6fqRbpby2-D554Jk10Y2VfNFHls5A_QzNBLBMFxZdkuwkLIoU82r3ZQuwusMOsoOBruJBLRhb7OoF48TUq8KRsH3mGXqJ-WEw5Pl6OHQ';
+          inputStatus.value = 'Tersedia';
+        }
+        modal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+      }
+
+      if (addProductBtn) {
+        addProductBtn.addEventListener('click', function () {
+          openModal('add', null);
+        });
+      }
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+      if (modalCancelBtn) modalCancelBtn.addEventListener('click', closeModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+
+      if (inputImage && imagePreview) {
+        inputImage.addEventListener('change', function () {
+          imagePreview.src = inputImage.value;
+        });
+      }
+
+      function bindRowActions(row) {
+        const editBtn = row.querySelector('[data-edit-product]');
+        const deleteBtn = row.querySelector('[data-delete-product]');
+        if (editBtn) {
+          editBtn.addEventListener('click', function () {
+            openModal('edit', row);
+          });
+        }
+        if (deleteBtn) {
+          deleteBtn.addEventListener('click', function () {
+            row.remove();
+            applyCategoryFilter();
+          });
+        }
+      }
+
+      tableBody.querySelectorAll('[data-product-row]').forEach(bindRowActions);
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const id = inputId.value;
+          const name = inputName.value.trim();
+          const category = inputCategory.value;
+          const price = Number(inputPrice.value) || 0;
+          const desc = inputDesc.value.trim() || 'Menu martabak manis hangat pilihan.';
+          const image = inputImage.value;
+          const status = inputStatus.value;
+
+          const catBadgeHtml = category === 'Kombinasi'
+            ? '<span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm"><span data-design-text-token="label-sm">Kombinasi</span></span>'
+            : '<span data-component-id="badge-status-classic" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-primary font-label text-label-sm"><span data-design-text-token="label-sm">Non-Kombinasi</span></span>';
+
+          const statusBadgeHtml = status === 'Tersedia'
+            ? '<span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm"><span data-design-text-token="label-sm">Tersedia</span></span>'
+            : '<span data-component-id="badge-status-unavailable" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-error text-on-error font-label text-label-sm"><span data-design-text-token="label-sm">Tidak Tersedia</span></span>';
+
+          let targetRow = id ? tableBody.querySelector('[data-id="' + id + '"]') : null;
+          if (!targetRow) {
+            targetRow = document.createElement('tr');
+            targetRow.setAttribute('data-product-row', '');
+            targetRow.setAttribute('data-id', 'prod-' + Date.now());
+            targetRow.className = 'hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+            tableBody.prepend(targetRow);
+          }
+
+          targetRow.setAttribute('data-name', name);
+          targetRow.setAttribute('data-category', category);
+          targetRow.setAttribute('data-price', String(price));
+          targetRow.setAttribute('data-status', status);
+          targetRow.setAttribute('data-image', image);
+          targetRow.setAttribute('data-description', desc);
+
+          targetRow.innerHTML =
+            '<td class="px-3 py-4">' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<img src="' + image + '" alt="' + name + '" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0" />' +
+                '<div class="flex flex-col">' +
+                  '<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + name + '</span>' +
+                  '<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">' + desc + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="px-3 py-4 whitespace-nowrap">' + catBadgeHtml + '</td>' +
+            '<td class="px-3 py-4 font-title text-title-md text-primary whitespace-nowrap tabular-nums" data-design-text-token="title-md">' + formatRupiah(price) + '</td>' +
+            '<td class="px-3 py-4 whitespace-nowrap">' + statusBadgeHtml + '</td>' +
+            '<td class="px-3 py-4 text-right whitespace-nowrap">' +
+              '<div class="inline-flex items-center gap-gutter-xs">' +
+                '<button type="button" data-edit-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-primary border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">' +
+                  '<span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>' +
+                  '<span data-design-text-token="label-sm">Edit</span>' +
+                '</button>' +
+                '<button type="button" data-delete-product class="inline-flex items-center gap-gutter-xs bg-surface-container text-error border border-outline-variant font-label text-label-sm px-3 py-1.5 rounded-full hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">' +
+                  '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+                  '<span data-design-text-token="label-sm">Hapus</span>' +
+                '</button>' +
+              '</div>' +
+            '</td>';
+
+          bindRowActions(targetRow);
+          applyCategoryFilter();
+          closeModal();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

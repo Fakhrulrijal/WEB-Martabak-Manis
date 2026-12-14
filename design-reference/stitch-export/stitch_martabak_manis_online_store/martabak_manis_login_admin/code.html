@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martabak Manis — Login Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#57351F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBC8',
+        'on-primary-container': '#2F1403',
+        'caramel-orange': '#D99048',
+        'on-caramel-orange': '#2D1600',
+        'secondary': '#8B5009',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDCC0',
+        'on-secondary-container': '#2D1600',
+        'surface': '#F6EBDD',
+        'on-surface': '#201B13',
+        'surface-container-low': '#FAEFE1',
+        'surface-container': '#FFFBFF',
+        'surface-container-high': '#ECE1D3',
+        'on-surface-variant': '#4C463C',
+        'outline': '#7E766B',
+        'outline-variant': '#CFC5B8',
+        'success': '#254D52',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alike"', 'sans-serif'],
+        'headline': ['"Alike"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alike&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] flex flex-col items-center justify-center px-page-margin py-section-sm" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+
+      <!-- Store Logo & Name -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bakery_dining</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Martabak Manis</span>
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Portal Pengelola Toko</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Centered Admin Login Card -->
+      <section aria-labelledby="admin-login-heading" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+          <h1 id="admin-login-heading" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">
+            Masuk ke Dasbor Admin
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Silakan masukkan kredensial pengelola toko untuk mengelola pesanan dan menu.
+          </p>
+        </header>
+
+        <!-- Invalid Login Error Message Placeholder -->
+        <div id="login-error-alert" role="alert" class="bg-surface-container-low border border-error rounded p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-title text-title-md text-error" data-design-text-token="title-md">Login Gagal (Contoh Pesan Error)</span>
+            <p id="login-error-text" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Username/email atau kata sandi tidak sesuai. Silakan periksa kembali dan coba lagi.
+            </p>
+          </div>
+          <button id="dismiss-error-btn" type="button" aria-label="Tutup pesan error" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-on-surface-variant hover:bg-surface-container-high shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="admin-login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Username or Email -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-username" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">
+              Username atau Email
+            </label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person</span>
+              <input id="admin-username" name="username" type="text" autocomplete="username" required placeholder="admin@martabakmanis.id" class="w-full bg-surface-container-low border border-outline-variant rounded pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Password with Show/Hide Toggle -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-password" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">
+              Kata Sandi
+            </label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi" class="w-full bg-surface-container-low border border-outline-variant rounded pl-10 pr-12 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button id="toggle-password-btn" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-high absolute right-1.5 top-1/2 -translate-y-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Login Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm w-full bg-caramel-orange text-on-caramel-orange font-label text-label-lg px-gutter-lg py-3 rounded-full transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Masuk</span>
+          </button>
+        </form>
+
+        <!-- Authorized Administrators Only Note -->
+        <footer class="pt-gutter-md border-t border-outline-variant flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-secondary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Halaman ini khusus untuk pengelola resmi toko Martabak Manis yang memiliki otorisasi.
+          </p>
+        </footer>
+      </section>
+
+      <!-- Back to Storefront Link -->
+      <div class="text-center">
+        <a href="../homepage/MartabakManisHomepage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-sm">Kembali ke Halaman Toko</span>
+        </a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const passwordInput = document.getElementById('admin-password');
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+
+      if (passwordInput && toggleBtn && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-pressed', String(isPassword));
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        });
+      }
+
+      const errorAlert = document.getElementById('login-error-alert');
+      const dismissBtn = document.getElementById('dismiss-error-btn');
+      const loginForm = document.getElementById('admin-login-form');
+      const usernameInput = document.getElementById('admin-username');
+
+      if (dismissBtn && errorAlert) {
+        dismissBtn.addEventListener('click', function () {
+          errorAlert.classList.add('hidden');
+        });
+      }
+
+      if (loginForm && errorAlert) {
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const u = (usernameInput && usernameInput.value || '').trim();
+          const p = (passwordInput && passwordInput.value || '').trim();
+          if (!u || !p) {
+            errorAlert.classList.remove('hidden');
+          } else {
+            errorAlert.classList.remove('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

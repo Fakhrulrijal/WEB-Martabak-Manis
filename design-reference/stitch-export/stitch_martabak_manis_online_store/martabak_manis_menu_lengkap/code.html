@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martabak Manis — Menu Lengkap</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#57351F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFDBC8',
+        'on-primary-container': '#2F1403',
+        'caramel-orange': '#D99048',
+        'on-caramel-orange': '#2D1600',
+        'secondary': '#8B5009',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDCC0',
+        'on-secondary-container': '#2D1600',
+        'surface': '#F6EBDD',
+        'on-surface': '#201B13',
+        'surface-container-low': '#FAEFE1',
+        'surface-container': '#FFFBFF',
+        'surface-container-high': '#ECE1D3',
+        'on-surface-variant': '#4C463C',
+        'outline': '#7E766B',
+        'outline-variant': '#CFC5B8',
+        'success': '#254D52',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alike"', 'sans-serif'],
+        'headline': ['"Alike"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alike&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header (Shell parity with Beranda) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand -->
+        <a href="../homepage/MartabakManisHomepage.html" class="flex items-center gap-gutter-sm text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bakery_dining</span>
+          </span>
+          <span class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Martabak Manis</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../homepage/MartabakManisHomepage.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Beranda</a>
+          <a href="#menu-lengkap" class="font-label text-label-lg text-primary hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Menu</a>
+          <a href="../homepage/MartabakManisHomepage.html#tentang-kami" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Tentang Kami</a>
+        </nav>
+
+        <!-- Actions: Shopping Cart & Mobile Menu Toggle (No Login/Registration) -->
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button id="cart-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka keranjang belanja" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-primary border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="hidden absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-caramel-orange text-on-caramel-orange font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">0</span>
+            </span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-primary border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Navigasi seluler" class="hidden md:hidden border-t border-outline-variant bg-surface-container-low px-page-margin py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="../homepage/MartabakManisHomepage.html" class="font-label text-label-lg text-on-surface-variant py-2" data-design-text-token="label-lg">Beranda</a>
+          <a href="#menu-lengkap" class="font-label text-label-lg text-primary py-2" data-design-text-token="label-lg">Menu</a>
+          <a href="../homepage/MartabakManisHomepage.html#tentang-kami" class="font-label text-label-lg text-on-surface-variant py-2" data-design-text-token="label-lg">Tentang Kami</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="menu-lengkap" class="flex-1">
+
+      <!-- Page Header & Filter Bar -->
+      <section class="py-section-sm md:py-section-lg bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant">
+              <!-- COMPONENT: badge-dot -->
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Area layanan aktif" class="inline-block w-2.5 h-2.5 rounded-full bg-success"></span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                Khusus Kecamatan Sekaran, Kab. Lamongan
+              </span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-primary text-balance" data-design-text-token="display-lg">
+              Menu Lengkap Martabak Manis
+            </h1>
+
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Pilih varian Non-Kombinasi atau Kombinasi favoritmu. Harga yang tertera merupakan contoh sementara dan pesanan dapat langsung dimasukkan ke keranjang tanpa perlu buat akun.
+            </p>
+          </div>
+
+          <!-- Controls: Category Filter Pills + Search -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter kategori menu">
+              <button type="button" data-filter-btn="Semua" class="filter-pill bg-primary text-on-primary font-label text-label-sm px-4 py-2.5 rounded-full transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">Semua Menu (9)</span>
+              </button>
+              <button type="button" data-filter-btn="Non-Kombinasi" class="filter-pill bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm px-4 py-2.5 rounded-full transition-colors duration-state-change ease-state-change hover:border-primary">
+                <span data-design-text-token="label-sm">Non-Kombinasi (3)</span>
+              </button>
+              <button type="button" data-filter-btn="Kombinasi" class="filter-pill bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm px-4 py-2.5 rounded-full transition-colors duration-state-change ease-state-change hover:border-primary">
+                <span data-design-text-token="label-sm">Kombinasi (6)</span>
+              </button>
+            </div>
+
+            <div class="relative w-full md:w-72">
+              <label for="menu-search" class="sr-only">Cari varian martabak</label>
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="menu-search" type="search" placeholder="Cari varian rasa..." class="w-full bg-surface-container border border-outline-variant rounded-full pl-10 pr-4 py-2.5 font-body text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Menu Grid -->
+      <section class="py-section-sm md:py-section-lg">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <div id="empty-search-state" class="hidden bg-surface-container border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">search_off</span>
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Varian tidak ditemukan</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Coba kata kunci lain atau tampilkan semua menu.</p>
+          </div>
+
+          <!-- Category Group 1: Non-Kombinasi -->
+          <div id="section-non-kombinasi" class="menu-group flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Non-Kombinasi</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Satu pilihan topping klasik dengan cita rasa autentik.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+              <!-- 1. Cokelat Klasik -->
+              <article data-category="Non-Kombinasi" data-search="martabak cokelat klasik meses mentega" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-caramel-orange h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface-container-low">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlM8EMjM_iM7ulXc1pI5D-tL6o_O8MAu-V9pdU2Yk790IAzlO77trrPF6ZZUXJuq2duOUUXzH_8VzyJt_NWv2VGq-3EFR93WcJHrDj0Pcz-5qIvseiD4XnYZ1hKqdZx406U36TLk7rMi6fqRbpby2-D554Jk10Y2VfNFHls5A_QzNBLBMFxZdkuwkLIoU82r3ZQuwusMOsoOBruJBLRhb7OoF48TUq8KRsH3mGXqJ-WEw5Pl6OHQ" alt="Martabak Manis Cokelat Klasik" class="w-full h-full object-cover">
+                  </div>
+                  <header class="flex flex-col gap-gutter-xs">
+                    <div>
+                      <span data-component-id="badge-status-classic" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Non-Kombinasi</span>
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Martabak Cokelat Klasik</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Adonan original bersarang lembut dengan lelehan mentega, susu kental manis, dan meses cokelat melimpah.
+                    </p>
+                  </header>
+                </div>
+                <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Loyang</span>
+                    <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 20.000</span>
+                  </div>
+                  <button data-add-to-cart data-name="Martabak Cokelat Klasik" data-price="20000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-orange">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- 2. Keju Susu -->
+              <article data-category="Non-Kombinasi" data-search="martabak keju susu cheddar" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-caramel-orange h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface-container-low">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD10xuDwjkaLX3RehNMERG_XP2Wm3vOYtxKtUuQU27yOVnTUs1UGBMXOezPCVnoafsFOQe0q9HnmCFGEo7r75DUALoiZqdH-YGHHeaomGT-AVDmrp31xgpAnh4cUyL2-LFm2JG08yrr8nfEs3lxQhE2PEnVTalJOLGvQwwIwKhTZrIt8wy-WWkotOLPP88wE4FSPLwKBZ6BFK-WHjvf-aLwQL5qponsXWyVsEupm0RCh70p" alt="Martabak Manis Keju Susu" class="w-full h-full object-cover">
+                  </div>
+                  <header class="flex flex-col gap-gutter-xs">
+                    <div>
+                      <span data-component-id="badge-status-classic" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Non-Kombinasi</span>
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Martabak Keju Susu</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Parutan keju cheddar tebal yang gurih berpadu susu kental manis di atas adonan hangat beraroma mentega.
+                    </p>
+                  </header>
+                </div>
+                <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Loyang</span>
+                    <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 24.000</span>
+                  </div>
+                  <button data-add-to-cart data-name="Martabak Keju Susu" data-price="24000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-orange">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- 3. Kacang Wijen -->
+              <article data-category="Non-Kombinasi" data-search="martabak kacang wijen sangrai" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-caramel-orange h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface-container-low">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYNCvOnrvo6szhCv2wj_CkhxdpTMrYGm3SqBLKUyPZ3RLyTfdoH-MG3a9hjDELOM8HQ_Xd6v7S0gJOezOZVEmY56T0u-IcIcXzi3QBS_YzamJIo0aDqzf9yfY2lqAhFkxT1DdAaVw5REb9yTS74M1B24Y4lpbof28s2ufZ1Z4v4DjXeGZUZsYUTy5ykHdHEvS4sGwDKF2zgkglBUyk1evAyc7QJltuePMtitIY2C7hkolxVrE" alt="Martabak Manis Kacang Wijen" class="w-full h-full object-cover">
+                  </div>
+                  <header class="flex flex-col gap-gutter-xs">
+                    <div>
+                      <span data-component-id="badge-status-classic" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Non-Kombinasi</span>
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Martabak Kacang Wijen</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Taburan kacang tanah sangrai tumbuk dan wijen panggang harum dengan siraman susu kental manis hangat.
+                    </p>
+                  </header>
+                </div>
+                <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Loyang</span>
+                    <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 21.000</span>
+                  </div>
+                  <button data-add-to-cart data-name="Martabak Kacang Wijen" data-price="21000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-orange">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                  </button>
+                </footer>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Category Group 2: Kombinasi -->
+          <div id="section-kombinasi" class="menu-group flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Kombinasi</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paduan dua hingga empat topping spesial dalam satu loyang hangat.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+              <!-- 4. Cokelat Kacang -->
+              <article data-category="Kombinasi" data-search="martabak cokelat kacang meses" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-caramel-orange h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface-container-low">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD85oLB9OysAA5rgyUVPoggLfnSihjHFiJk9bCWuXD_rX49JmaNBoxcuGXav39zkIP1btippx1ghUJNdCW72r-wg7odtYF_zsBanY-ND_F3nbSh5HFOiyCPiodlrjt3L4NPMzPlZhpob9Wn-hPHuGwix6X55pSGjTgK5W4yV1usJK4Oa75eO53lAxjPtlMXmvBo_tP0k7Hm7hRMkfH-yGvkLSRECntIsXyJtsZJ6ruAxsDB35O-1pZNjjt6teJL" alt="Martabak Manis Cokelat Kacang" class="w-full h-full object-cover">
+                  </div>
+                  <header class="flex flex-col gap-gutter-xs">
+                    <div>
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Kombinasi</span>
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Martabak Cokelat Kacang</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Favorit sepanjang masa: cokelat meses lumer dipadu taburan kacang tanah sangrai tumbuk yang renyah.
+                    </p>
+                  </header>
+                </div>
+                <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Loyang</span>
+                    <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 25.000</span>
+                  </div>
+                  <button data-add-to-cart data-name="Martabak Cokelat Kacang" data-price="25000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-orange">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- 5. Keju Cokelat -->
+              <article data-category="Kombinasi" data-search="martabak keju cokelat cheddar meses" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-caramel-orange h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface-container-low">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAI82yT2ZZlUTj514gfzBPe3PztDDSbpRTfLC_B9RTNxnq5y2d50xdn2FufvlNAxbMX-Ycg47MXdQ9J898GAA6hJ75c2i0QnNHrbRhoaBe7rs6ppMKQQV2AFIbWrzOXtLJV9O7t7-TWCIe2cUf74Shc8KIPK9Yh13kvWihRV60hSKlik8ERlClQRss4d4HU6VtDASzYEzTYaDKBW1SauAfyL1PlJRLVMf-eCBFKE_Z0KsFdqGnb_Etb3Y3Ypw" alt="Martabak Manis Keju Cokelat" class="w-full h-full object-cover">
+                  </div>
+                  <header class="flex flex-col gap-gutter-xs">
+                    <div>
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Kombinasi</span>
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Martabak Keju Cokelat</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Keseimbangan pas antara gurihnya keju parut dan manisnya cokelat meses di setiap gigitan.
+                    </p>
+                  </header>
+                </div>
+                <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Loyang</span>
+                    <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 27.000</span>
+                  </div>
+                  <button data-add-to-cart data-name="Martabak Keju Cokelat" data-price="27000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-orange">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- 6. Pandan Keju -->
+              <article data-category="Kombinasi" data-search="martabak pandan keju" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-caramel-orange h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface-container-low">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKZA9YR7Icw0GRmlQ6czJ4vRbbYhx3XR1sX7JWiakA7tchzvgI_8O5wZ73wKhREKJqxGzCM84ssmp5HB88rTbUQVRhmXfpEesTc5ZMIv-O0KSXXg-hEb9adXnnV6Zio1a4lng9eiWy-Kj6700G6azEqsmwWGTE8FhjU3VbMEtXl4wQt6XCgK8QQfBCqMtU_Nyo1brnQKY-AKAuHia7Hv5tFMuJwAbge8D-F2KzCBKubDB_DOgCCHH7o5Zm" alt="Martabak Manis Pandan Keju" class="w-full h-full object-cover">
+                  </div>
+                  <header class="flex flex-col gap-gutter-xs">
+                    <div>
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Kombinasi</span>
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Martabak Pandan Keju</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Adonan pandan harum alami yang empuk, disiram mentega dan ditutup parutan keju cheddar melimpah.
+                    </p>
+                  </header>
+                </div>
+                <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Loyang</span>
+                    <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 28.000</span>
+                  </div>
+                  <button data-add-to-cart data-name="Martabak Pandan Keju" data-price="28000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-orange">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- 7. Jagung Keju -->
+              <article data-category="Kombinasi" data-search="martabak jagung manis keju susu" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-caramel-orange h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface-container-low">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPd2tNatj6hM92yopBHQAL-IFdfoyG9ZGTR3VnW4JxDo19kjj2feSFFvPLvWnXQtw_KUKy2YZ5c_43sG7NIPSA9EzOJT5DiCt7mD6iospBJOhH78Vcj34b7EZ8K3QMuGBjxmVAZLo77Gvbf6ESGqrFJiJul7ep6wRMf9sIvcNvEJ_YLkKQjXB7UFepsxExw02rAriWO7_c2uxb3u0Y3j_OctY6xkf1XEkbvLf9fB9_IXFfxB0oHsAwXvvA" alt="Martabak Manis Jagung Keju" class="w-full h-full object-cover">
+                  </div>
+                  <header class="flex flex-col gap-gutter-xs">
+                    <div>
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Kombinasi</span>
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Martabak Jagung Keju</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Pipilan jagung manis renyah dipadu keju cheddar gurih dan susu kental manis di atas adonan hangat.
+                    </p>
+                  </header>
+                </div>
+                <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Loyang</span>
+                    <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 27.000</span>
+                  </div>
+                  <button data-add-to-cart data-name="Martabak Jagung Keju" data-price="27000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-orange">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- 8. Red Velvet Keju -->
+              <article data-category="Kombinasi" data-search="martabak red velvet keju" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-caramel-orange h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface-container-low">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC92CScKp2mbVGbdmBb9E_ubnL9m3so2y67XnGP_NQwiigD_dfQ-uv2DPffyjm5FmxcehFJ70WdDrsr5wbqN7vT_SyqhPqnu-cuz-HtevE9d6sih_p5ZZ1PhjH3mvyzMbCqbR-L5rKr7lFNaTU5RV4EDExkJTw8evfJ3ipinR8s0MX9W84oyj3xkedf9xYm2pwH0AYJV2NeP8NeB_rSU3ZH3LwERaah134YaRpYh-nlX3h0izDT6WiJaqg" alt="Martabak Manis Red Velvet Keju" class="w-full h-full object-cover">
+                  </div>
+                  <header class="flex flex-col gap-gutter-xs">
+                    <div>
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Kombinasi</span>
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Martabak Red Velvet Keju</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Adonan red velvet lembut beraroma kakao ringan dengan taburan keju parut dan susu kental manis.
+                    </p>
+                  </header>
+                </div>
+                <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Loyang</span>
+                    <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 30.000</span>
+                  </div>
+                  <button data-add-to-cart data-name="Martabak Red Velvet Keju" data-price="30000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-orange">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- 9. Spesial Komplit -->
+              <article data-category="Kombinasi" data-search="martabak spesial komplit cokelat keju kacang wijen" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-caramel-orange h-full">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded bg-surface-container-low">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHZdz5owjLanf23-_v4u84bIX9km8ITPCjIRfY5NzjblbPG4qxcvl3EQXS5nZU7q13Bhs0ZrQ6oVUSkuoVNbXYJ04lCPyRWINZjTlP776I-81AVdlycjtwckY3O-UFaEdhEZOoeMu0Re7X1TGqKSuRHFFaQwlx5ZcHa1okvDk17Iiuuko9UiTMr_PwtUYNVJEloAYOGX6XJ9z9VuZLvpYoMvTARuW269w305GcFMTlroI7PhAVkg" alt="Martabak Manis Spesial Komplit" class="w-full h-full object-cover">
+                  </div>
+                  <header class="flex flex-col gap-gutter-xs">
+                    <div>
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Kombinasi</span>
+                      </span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-primary" data-design-text-token="title-lg">Martabak Spesial Komplit</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Isian lengkap cokelat, keju cheddar, kacang sangrai, dan wijen panggang untuk dinikmati bersama keluarga.
+                    </p>
+                  </header>
+                </div>
+                <footer class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex items-baseline justify-between">
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">1 Loyang</span>
+                    <span class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 32.000</span>
+                  </div>
+                  <button data-add-to-cart data-name="Martabak Spesial Komplit" data-price="32000" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-caramel-orange">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Tambah ke Keranjang</span>
+                  </button>
+                </footer>
+              </article>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell parity with Beranda) -->
+    <footer class="bg-surface-container-high border-t border-outline-variant py-section-sm">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline-variant">
+          <!-- Business Info -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bakery_dining</span>
+              </span>
+              <span class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Martabak Manis</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-sm">
+              Martabak manis hangat dengan adonan lembut bersarang dan topping pilihan untuk warga Kecamatan Sekaran, Kabupaten Lamongan, Jawa Timur.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Navigasi</h3>
+            <nav aria-label="Navigasi kaki halaman" class="flex flex-col gap-gutter-xs">
+              <a href="../homepage/MartabakManisHomepage.html" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Beranda</a>
+              <a href="#menu-lengkap" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Menu</a>
+              <a href="../homepage/MartabakManisHomepage.html#tentang-kami" class="font-body text-body-sm text-on-surface-variant hover:text-primary" data-design-text-token="body-sm">Tentang Kami</a>
+            </nav>
+          </div>
+
+          <!-- WhatsApp Contact Placeholder -->
+          <div id="kontak-whatsapp" class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Kontak WhatsApp</h3>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Butuh bantuan pesanan atau tanya stok varian? Hubungi kami melalui WhatsApp resmi toko.
+            </p>
+            <div>
+              <a href="#kontak-whatsapp" class="inline-flex items-center gap-gutter-sm bg-caramel-orange text-on-caramel-orange font-label text-label-lg px-gutter-md py-2.5 rounded-full transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">[Nomor WhatsApp Placeholder]</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            © 2026 Martabak Manis. Layanan pesan antar khusus Kecamatan Sekaran, Kabupaten Lamongan.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Slide-over Cart Drawer (Guest ordering without account) -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div id="cart-backdrop" class="fixed inset-0 bg-on-surface opacity-40"></div>
+    <div class="relative z-10 w-full max-w-md bg-surface-container h-full flex flex-col justify-between border-l border-outline-variant p-gutter-lg">
+      <div class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+        <h2 id="cart-title" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Keranjang Belanja</h2>
+        <button id="cart-close-btn" type="button" aria-label="Tutup keranjang" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-primary hover:bg-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="cart-items-list" class="flex-1 overflow-y-auto py-gutter-md flex flex-col gap-gutter-sm">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Keranjang Anda masih kosong. Silakan pilih martabak favorit Anda.</p>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <span class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Total Pesanan</span>
+          <span id="cart-total-price" class="font-title text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">Rp 0</span>
+        </div>
+        <a id="cart-whatsapp-btn" href="#kontak-whatsapp" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-caramel-orange text-on-caramel-orange font-label text-label-lg px-gutter-lg py-3 rounded-full transition-colors duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">Pesan via WhatsApp (Tanpa Akun)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="cart-toast" role="status" class="hidden fixed bottom-6 right-6 z-40 bg-primary text-on-primary px-gutter-md py-3 rounded-full flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-title-md text-caramel-orange" aria-hidden="true">check_circle</span>
+    <span id="cart-toast-text" class="font-label text-label-sm" data-design-text-token="label-sm">Ditambahkan ke keranjang</span>
+  </div>
+
+  <script>
+    (function () {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileMenuBtn && mobileNav) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isHidden = mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // Category + search filtering
+      let activeCategory = 'Semua';
+      let searchQuery = '';
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const searchInput = document.getElementById('menu-search');
+      const productCards = document.querySelectorAll('.product-card');
+      const menuGroups = document.querySelectorAll('.menu-group');
+      const emptyState = document.getElementById('empty-search-state');
+
+      function applyFilters() {
+        filterPills.forEach(function (pill) {
+          const isActive = pill.getAttribute('data-filter-btn') === activeCategory;
+          pill.classList.toggle('bg-primary', isActive);
+          pill.classList.toggle('text-on-primary', isActive);
+          pill.classList.toggle('bg-surface-container', !isActive);
+          pill.classList.toggle('text-on-surface-variant', !isActive);
+          pill.classList.toggle('border', !isActive);
+          pill.classList.toggle('border-outline-variant', !isActive);
+        });
+
+        let totalVisible = 0;
+        productCards.forEach(function (card) {
+          const cardCat = card.getAttribute('data-category');
+          const cardSearch = (card.getAttribute('data-search') || '').toLowerCase();
+          const matchCat = activeCategory === 'Semua' || cardCat === activeCategory;
+          const matchSearch = !searchQuery || cardSearch.indexOf(searchQuery) !== -1;
+          const show = matchCat && matchSearch;
+          card.classList.toggle('hidden', !show);
+          if (show) totalVisible += 1;
+        });
+
+        menuGroups.forEach(function (group) {
+          const visibleInGroup = group.querySelectorAll('.product-card:not(.hidden)').length;
+          group.classList.toggle('hidden', visibleInGroup === 0);
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', totalVisible > 0);
+        }
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCategory = pill.getAttribute('data-filter-btn');
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function (e) {
+          searchQuery = (e.target.value || '').trim().toLowerCase();
+          applyFilters();
+        });
+      }
+
+      // Cart state (no account required)
+      const cart = [];
+      const cartBadge = document.getElementById('cart-count-badge');
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartToggleBtn = document.getElementById('cart-toggle-btn');
+      const cartCloseBtn = document.getElementById('cart-close-btn');
+      const cartBackdrop = document.getElementById('cart-backdrop');
+      const cartItemsList = document.getElementById('cart-items-list');
+      const cartTotalPrice = document.getElementById('cart-total-price');
+      const cartToast = document.getElementById('cart-toast');
+      const cartToastText = document.getElementById('cart-toast-text');
+
+      function formatRp(num) {
+        return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function renderCart() {
+        const totalQty = cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+        const totalAmt = cart.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
+
+        if (cartBadge) {
+          const span = cartBadge.querySelector('span');
+          if (span) span.textContent = String(totalQty);
+          cartBadge.classList.toggle('hidden', totalQty === 0);
+        }
+
+        if (cartTotalPrice) {
+          cartTotalPrice.textContent = formatRp(totalAmt);
+        }
+
+        if (cartItemsList) {
+          if (cart.length === 0) {
+            cartItemsList.innerHTML = '<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Keranjang Anda masih kosong. Silakan pilih martabak favorit Anda.</p>';
+          } else {
+            cartItemsList.innerHTML = cart.map(function (item) {
+              return '<div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-outline-variant">' +
+                '<div class="flex flex-col">' +
+                '<span class="font-title text-title-md text-primary">' + item.name + '</span>' +
+                '<span class="font-body text-body-sm text-on-surface-variant tabular-nums">' + item.qty + ' x ' + formatRp(item.price) + '</span>' +
+                '</div>' +
+                '<span class="font-title text-title-md text-primary tabular-nums">' + formatRp(item.price * item.qty) + '</span>' +
+                '</div>';
+            }).join('');
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-add-to-cart]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const name = btn.getAttribute('data-name');
+          const price = parseInt(btn.getAttribute('data-price'), 10);
+          const existing = cart.find(function (i) { return i.name === name; });
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.push({ name: name, price: price, qty: 1 });
+          }
+          renderCart();
+          if (cartToast && cartToastText) {
+            cartToastText.textContent = name + ' ditambahkan';
+            cartToast.classList.remove('hidden');
+            setTimeout(function () { cartToast.classList.add('hidden'); }, 2200);
+          }
+        });
+      });
+
+      function openCart() {
+        if (cartDrawer) cartDrawer.classList.remove('hidden');
+      }
+      function closeCart() {
+        if (cartDrawer) cartDrawer.classList.add('hidden');
+      }
+
+      if (cartToggleBtn) cartToggleBtn.addEventListener('click', openCart);
+      if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCart);
+      if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
+    })();
+  </script>
+
+
+</body></html>
